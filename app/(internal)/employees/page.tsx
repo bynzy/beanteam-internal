@@ -95,7 +95,9 @@ export default async function EmployeesPage({
 
           <Link
             href="/employees/new"
-            className="rounded bg-black px-4 py-2 text-white"
+            
+          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+
           >
             Add Employee
           </Link>
@@ -147,7 +149,8 @@ export default async function EmployeesPage({
 
           <Link
             href="/employees/new"
-            className="rounded bg-black px-4 py-2 text-white"
+            
+          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
           >
             Add Employee
           </Link>
@@ -201,7 +204,8 @@ export default async function EmployeesPage({
 
         <Link
           href="/employees/new"
-          className="rounded bg-black px-4 py-2 text-white"
+          
+        className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
         >
           Add Employee
         </Link>
@@ -219,35 +223,35 @@ export default async function EmployeesPage({
       {mergedEmployees.length === 0 ? (
         <p className="mt-4">No employees found.</p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-sm">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-blue-50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Name
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Status
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Phone
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Email
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Job Title
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Hire Date
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Handbook
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   NDA
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-blue-700">
                   Food Handler Cert
                 </th>
               </tr>
@@ -278,9 +282,11 @@ export default async function EmployeesPage({
                 return (
                   <tr
                     key={emp.id}
-                    className={`border-t border-gray-100 hover:bg-gray-50 ${
-                      isExpiringSoon ? 'bg-amber-100/70' : ''
+                    
+                   className={`border-t border-gray-100 ${
+                    isExpiringSoon ? 'bg-amber-100/70 hover:bg-amber-100' : 'hover:bg-blue-50'
                     }`}
+
                   >
                     <td className="px-4 py-3">
                       <Link
