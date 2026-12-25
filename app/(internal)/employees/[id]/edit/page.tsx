@@ -21,14 +21,17 @@ export default async function EditEmployeePage({
   }
 
   const fieldClass =
-    'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none focus:border-slate-400'
+    'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100'
 
-  const labelClass = 'block text-sm font-semibold text-slate-700 mb-1'
+  
+const labelClass = 'block text-sm font-semibold text-blue-700 mb-1'
+
 
   return (
     <main className="mx-auto max-w-3xl p-6 md:p-10">
       <div className="mb-6">
-        <p className="text-sm font-semibold text-slate-500">Employee Profile</p>
+        <p className="text-sm font-semibold text-blue-600">Employee Profile</p>
+
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-950">
           Edit Employee
         </h1>
@@ -37,10 +40,12 @@ export default async function EditEmployeePage({
         </p>
       </div>
 
-      <form
-        action={updateEmployee}
-        className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-5"
-      >
+      
+<form
+  action={updateEmployee}
+  className="rounded-3xl border border-blue-200 bg-white p-6 shadow-sm space-y-5"
+>
+
         <input type="hidden" name="id" value={employee.id} />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -144,22 +149,16 @@ export default async function EditEmployeePage({
           />
         </div>
 
-        <div className="flex justify-end border-t border-slate-100 pt-5">
-          <button
-            type="submit"
-            style={{
-              backgroundColor: '#0f172a',
-              color: '#ffffff',
-              padding: '10px 16px',
-              borderRadius: '12px',
-              fontSize: '14px',
-              fontWeight: 600,
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            Save Changes
-          </button>
+        <div className="flex justify-end border-t border-blue-100 pt-5">
+
+          
+<button
+  type="submit"
+  className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 cursor-pointer"
+>
+  Save Changes
+</button>
+
         </div>
       </form>
     </main>
