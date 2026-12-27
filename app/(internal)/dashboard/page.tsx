@@ -85,17 +85,32 @@ export default async function DashboardPage() {
 
   const activeEmployees = employees?.filter((emp) => emp.is_active).length ?? 0
 
+
   const missingHandbook =
-    employees?.filter((emp) => !emp.employee_compliance?.[0]?.handbook_signed) ??
-    []
+    employees?.filter(
+      (emp) =>
+        emp.is_active === true &&
+        !emp.employee_compliance?.[0]?.handbook_signed
+    ) ?? []
+
+
 
   const missingNDA =
-    employees?.filter((emp) => !emp.employee_compliance?.[0]?.nda_signed) ?? []
+    employees?.filter(
+      (emp) =>
+        emp.is_active === true &&
+        !emp.employee_compliance?.[0]?.nda_signed
+    ) ?? []
+
+
 
   const expiringFoodHandler =
     employees?.filter((emp) => {
+      if (emp.is_active !== true) return false
+
       const expiration =
         emp.employee_compliance?.[0]?.food_handler_expiration_date
+
 
       if (!expiration) return false
 
@@ -107,7 +122,9 @@ export default async function DashboardPage() {
 
   const upcomingAnniversaries =
     employees?.filter((emp) => {
+      if (emp.is_active !== true) return false
       if (!emp.anniversary_date) return false
+
 
       const [, month, day] = emp.anniversary_date.split('-').map(Number)
 
@@ -129,10 +146,10 @@ export default async function DashboardPage() {
         <section className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-100 p-6 shadow-sm">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              
-            <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
-             Personns
-            </p>
+
+              <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                Personns
+              </p>
 
               <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
                 Today at Hooked On Coffee
@@ -145,8 +162,8 @@ export default async function DashboardPage() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/schedule"
-                
-              className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+
+                className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
 
               >
                 View Schedule
@@ -154,8 +171,8 @@ export default async function DashboardPage() {
 
               <Link
                 href="/employees"
-                
-              className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm hover:bg-blue-100"
+
+                className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm hover:bg-blue-100"
 
               >
                 View Team
@@ -168,7 +185,7 @@ export default async function DashboardPage() {
           <div className="xl:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                
+
                 <h2 className="text-lg font-bold text-blue-700">
                   Today’s Schedule
                 </h2>
@@ -190,8 +207,8 @@ export default async function DashboardPage() {
                 </p>
                 <Link
                   href="/schedule"
-                  
-className="mt-4 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+
+                  className="mt-4 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
                 >
                   Add Today’s Shift
                 </Link>
@@ -230,32 +247,32 @@ className="mt-4 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibo
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            
-         <h2 className="text-lg font-bold text-blue-700">
-            Quick Actions
-         </h2>
+
+            <h2 className="text-lg font-bold text-blue-700">
+              Quick Actions
+            </h2>
 
             <div className="mt-5 space-y-3">
               <Link
                 href="/schedule"
-                
-              className="block rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+
+                className="block rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100"
               >
                 Open weekly schedule →
               </Link>
 
               <Link
                 href="/employees/new"
-                
-              className="block rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+
+                className="block rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100"
               >
                 Add employee →
               </Link>
 
               <Link
                 href="/employees"
-                
-              className="block rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+
+                className="block rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100"
               >
                 Review team →
               </Link>
@@ -314,7 +331,7 @@ className="mt-4 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibo
         <section className="grid gap-6 xl:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-4 flex items-center justify-between">
-              
+
               <h2 className="text-lg font-bold text-blue-700">
                 Food Handler Expiring
               </h2>
@@ -357,8 +374,8 @@ className="mt-4 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibo
                         {daysLeft === 0
                           ? 'Today'
                           : daysLeft === 1
-                          ? '1 day'
-                          : `${daysLeft} days`}
+                            ? '1 day'
+                            : `${daysLeft} days`}
                       </span>
                     </li>
                   )

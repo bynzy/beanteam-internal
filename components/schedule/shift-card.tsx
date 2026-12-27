@@ -32,7 +32,9 @@ export default function ShiftCard({ shift, employees, week }: Props) {
   const hours = getShiftHours(shift.starts_at, shift.ends_at)
 
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+
+    <div className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md">
+
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-bold text-slate-950">{employeeName}</p>
@@ -66,7 +68,20 @@ export default function ShiftCard({ shift, employees, week }: Props) {
           title="Edit Shift"
           triggerLabel="Edit"
           week={week}
-          employees={employees}
+
+          employees={
+            shift.employee &&
+              !employees.some((employee) => employee.id === shift.employee_id)
+              ? [
+                ...employees,
+                {
+                  ...shift.employee,
+                  last_name: `${shift.employee.last_name} (Inactive)`,
+                },
+              ]
+              : employees
+          }
+
           action={updateShift}
           submitLabel="Save Changes"
           initialValues={{

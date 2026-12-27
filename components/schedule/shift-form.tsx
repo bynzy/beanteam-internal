@@ -2,6 +2,7 @@
 
 'use client'
 
+import { useState } from 'react'
 
 
 type Employee = {
@@ -9,6 +10,7 @@ type Employee = {
   first_name: string
   last_name: string
   email: string | null
+  job_title?: string | null
 }
 
 type InitialValues = {
@@ -35,8 +37,14 @@ export default function ShiftForm({
   action,
   initialValues,
   submitLabel,
+
 }: Props) {
+  const [roleLabel, setRoleLabel] = useState(
+    initialValues?.roleLabel || ''
+  )
+
   return (
+
     <form action={action} className="space-y-4">
       {initialValues?.shiftId ? (
         <input type="hidden" name="shiftId" value={initialValues.shiftId} />
@@ -51,6 +59,14 @@ export default function ShiftForm({
         <select
           name="employeeId"
           defaultValue={initialValues?.employeeId || ''}
+          onChange={(event) => {
+            const selectedEmployee = employees.find(
+              (employee) => employee.id === event.target.value
+            )
+
+            setRoleLabel(selectedEmployee?.job_title || '')
+          }}
+
           className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-400"
           required
         >
@@ -111,7 +127,8 @@ export default function ShiftForm({
         <input
           type="text"
           name="roleLabel"
-          defaultValue={initialValues?.roleLabel || ''}
+          value={roleLabel}
+          onChange={(event) => setRoleLabel(event.target.value)}
           placeholder="Barista, Lead, Manager on Duty"
           className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-400"
         />
@@ -131,22 +148,22 @@ export default function ShiftForm({
       </div>
 
       <div className="flex justify-end">
-  <button
-    type="submit"
-    style={{
-      backgroundColor: '#2563eb',
-      color: '#ffffff',
-      padding: '10px 16px',
-      borderRadius: '12px',
-      fontSize: '14px',
-      fontWeight: 600,
-      border: 'none',
-      cursor: 'pointer',
-    }}
-  >
-    {submitLabel}
-  </button>
-</div>
+        <button
+          type="submit"
+          style={{
+            backgroundColor: '#2563eb',
+            color: '#ffffff',
+            padding: '10px 16px',
+            borderRadius: '12px',
+            fontSize: '14px',
+            fontWeight: 600,
+            border: 'none',
+            cursor: 'pointer',
+          }}
+        >
+          {submitLabel}
+        </button>
+      </div>
     </form>
   )
 }

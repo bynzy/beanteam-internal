@@ -3,7 +3,9 @@
 'use client'
 
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import ShiftForm from './shift-form'
+
 
 type Employee = {
   id: string
@@ -58,9 +60,12 @@ export default function ShiftFormModal({
         {triggerLabel}
       </button>
 
-      {open ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl max-h-[90vh] overflow-hidden">
+      
+{open ? createPortal(
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+
+          <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl max-h-[90vh] overflow-hidden">
+
             <div className="flex items-center justify-between gap-4 border-b border-black/10 px-6 py-4">
               <div>
                 <h2 className="text-lg font-semibold text-neutral-900">{title}</h2>
@@ -88,7 +93,9 @@ export default function ShiftFormModal({
               />
             </div>
           </div>
-        </div>
+        
+          </div>,
+        document.body
       ) : null}
     </>
   )

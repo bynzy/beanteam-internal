@@ -44,9 +44,11 @@ export default async function SchedulePage({ searchParams }: PageProps) {
         .lt('starts_at', weekEnd.toISOString())
         .order('starts_at', { ascending: true }),
       supabase
-        .from('employees')
-        .select('id, first_name, last_name, email')
-        .order('first_name', { ascending: true }),
+.from('employees')
+.select('id, first_name, last_name, email, job_title')
+.eq('is_active', true)
+.order('first_name', { ascending: true }),
+
     ])
 
   if (shiftsError) {

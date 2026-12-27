@@ -93,9 +93,10 @@ export async function createShift(formData: FormData) {
     )
   }
 
+
   const { data: employee, error: employeeError } = await supabase
     .from('employees')
-    .select('id, email')
+    .select('id, email, is_active')
     .eq('id', employeeId)
     .single()
 
@@ -106,6 +107,15 @@ export async function createShift(formData: FormData) {
       })
     )
   }
+
+  if (employee.is_active !== true) {
+    redirect(
+      buildScheduleRedirect(week, {
+        error: 'Inactive employees cannot be assigned to new shifts.',
+      })
+    )
+  }
+
 
   if (!employee.email) {
     redirect(
@@ -200,9 +210,10 @@ export async function updateShift(formData: FormData) {
 
   const { data: employee, error: employeeError } = await supabase
     .from('employees')
-    .select('id, email')
+    .select('id, email, is_active')
     .eq('id', employeeId)
     .single()
+
 
   if (employeeError || !employee) {
     redirect(
@@ -210,6 +221,41 @@ export async function updateShift(formData: FormData) {
         error: 'Employee not found.',
       })
     )
+  }
+
+  const { data: originalShift, error: originalShiftError } = await supabase
+    .from('shifts')
+    .select('employee_id, starts_at, ends_at')
+    .eq('id', shiftId)
+    .single()
+
+  if (originalShiftError || !originalShift) {
+    redirect(
+      buildScheduleRedirect(week, {
+        error: 'Original shift not found.',
+      })
+    )
+  }
+
+  if (employee.is_active !== true) {
+    const now = new Date()
+
+    const isSameEmployee =
+      originalShift.employee_id === employeeId
+
+    const isHistoricalShift =
+      new Date(originalShift.ends_at) <= now
+
+    const remainsHistorical =
+      endsAt <= now
+
+    if (!isSameEmployee || !isHistoricalShift || !remainsHistorical) {
+      redirect(
+        buildScheduleRedirect(week, {
+          error: 'Inactive employees may only be retained on their existing historical shifts.',
+        })
+      )
+    }
   }
 
   if (!employee.email) {
@@ -354,8 +400,21 @@ export async function copyPreviousWeek(formData: FormData) {
   let copied = 0
   let skipped = 0
 
+
   for (const shift of previousShifts) {
+    const { data: employee, error: employeeError } = await supabase
+      .from('employees')
+      .select('is_active')
+      .eq('id', shift.employee_id)
+      .single()
+
+    if (employeeError || employee?.is_active !== true) {
+      skipped++
+      continue
+    }
+
     const newStartsAt = new Date(shift.starts_at)
+
     newStartsAt.setDate(newStartsAt.getDate() + 7)
 
     const newEndsAt = new Date(shift.ends_at)
@@ -409,9 +468,9 @@ export async function copyPreviousWeek(formData: FormData) {
 
   redirect(
     buildScheduleRedirect(week, {
-      success: `Copied ${copied} shift${copied === 1 ? '' : 's'} from previous week. ${
-        skipped > 0 ? `Skipped ${skipped} due to conflicts or errors.` : ''
-      }`,
+      success: `Copied ${copied} shift${copied === 1 ? '' : 's'} from previous week. ${skipped > 0 ? `Skipped ${skipped} due to inactive employees, scheduling conflicts, or errors.` : ''
+
+        }`,
     })
   )
 }
